@@ -1,1 +1,0 @@
-print("CodeGuard has started")
