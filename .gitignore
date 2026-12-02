@@ -1,4 +1,3 @@
-
 # Virtual environment
 .venv/
 
@@ -27,3 +26,5 @@ experiments/
 # Build artifacts
 build/
 dist/
+
+reports/

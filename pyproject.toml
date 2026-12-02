@@ -6,7 +6,13 @@ build-backend = "setuptools.build_meta"
 name = "codeguard"
 version = "0.1.0"
 requires-python = ">=3.10"
-dependencies = ["ruff"]
+dependencies = [
+    "ruff",
+    "langchain",
+    "langchain-ollama",
+    "pydantic>=2,<3",
+    "langgraph"
+]
 
 [project.optional-dependencies]
 dev = ["pytest"]
