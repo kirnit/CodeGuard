@@ -1,12 +1,8 @@
 import json
-
-from pathlib import Path
 from datetime import datetime, timezone
+from pathlib import Path
 
-from codeguard.reporting.metrics import (
-    aggregate_metrics,
-    summarize_findings
-)
+from codeguard.reporting.metrics import aggregate_metrics, summarize_findings
 
 
 def build_report(state: dict) -> dict:
@@ -93,8 +89,7 @@ def save_markdown(report: dict, output_path: Path) -> None:
             f"### {index}. {finding['title']}",
             "",
             f"**File:** `{finding['file_path']}`",
-            f"**Lines:** {finding['start_line']}"
-            f"-{finding['end_line']}",
+            f"**Lines:** {finding['start_line']}-{finding['end_line']}",
             f"**Severity:** {finding['severity']}",
             f"**Category:** {finding['category']}",
             "",

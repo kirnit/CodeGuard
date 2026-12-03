@@ -1,5 +1,6 @@
-from codeguard.tools.file_tools import list_files, read_file
 import ast
+
+from codeguard.tools.file_tools import list_files, read_file
 
 
 def extract_symbols(code: str) -> list[dict]:

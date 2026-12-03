@@ -1,15 +1,8 @@
-from langgraph.graph import StateGraph, START, END
+from langgraph.graph import END, START, StateGraph
 
-from codeguard.workflow.state import WorkflowState
-
-from codeguard.workflow.nodes import (
-    bug_node,
-    quality_node,
-    review_node,
-    revision_node
-)
-
+from codeguard.workflow.nodes import bug_node, quality_node, review_node, revision_node
 from codeguard.workflow.router import route_review
+from codeguard.workflow.state import WorkflowState
 
 
 def create_workflow():

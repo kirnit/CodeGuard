@@ -1,6 +1,6 @@
+import json
 import subprocess
 import sys
-import json
 from pathlib import Path
 
 from codeguard.tools.file_tools import list_files

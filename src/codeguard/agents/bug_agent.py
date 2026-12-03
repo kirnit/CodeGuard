@@ -1,15 +1,12 @@
 import time
 
-from langchain_core.messages import (
-    SystemMessage,
-    HumanMessage
-)
+from langchain_core.messages import HumanMessage, SystemMessage
 
 from codeguard.agents.base import create_agent
 from codeguard.agents.prompts import BUG_AGENT_PROMPT
-from codeguard.tools.registry import create_tools
 from codeguard.llm.client import get_llm
 from codeguard.schemas.findings import AgentResult
+from codeguard.tools.registry import create_tools
 
 
 def run_bug_agent(

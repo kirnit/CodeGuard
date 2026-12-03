@@ -1,0 +1,74 @@
+[
+    {
+        "id": "Q001",
+        "file_path": "calculator.py",
+        "start_line": 1,
+        "end_line": 1,
+        "category": "quality",
+        "issue": "unused_import"
+    },
+    {
+        "id": "B001",
+        "file_path": "calculator.py",
+        "start_line": 6,
+        "end_line": 6,
+        "category": "bug",
+        "issue": "division_by_zero"
+    },
+    {
+        "id": "Q002",
+        "file_path": "calculator.py",
+        "start_line": 10,
+        "end_line": 10,
+        "category": "quality",
+        "issue": "unused_variable"
+    },
+    {
+        "id": "B002",
+        "file_path": "calculator.py",
+        "start_line": 11,
+        "end_line": 11,
+        "category": "bug",
+        "issue": "undefined_variable"
+    },
+    {
+        "id": "B003",
+        "file_path": "users.py",
+        "start_line": 3,
+        "end_line": 3,
+        "category": "bug",
+        "issue": "empty_list_indexing"
+    },
+    {
+        "id": "B004",
+        "file_path": "users.py",
+        "start_line": 8,
+        "end_line": 8,
+        "category": "bug",
+        "issue": "incorrect_boundary_condition"
+    },
+    {
+        "id": "B005",
+        "file_path": "users.py",
+        "start_line": 13,
+        "end_line": 13,
+        "category": "bug",
+        "issue": "missing_dictionary_key"
+    },
+    {
+        "id": "Q003",
+        "file_path": "orders.py",
+        "start_line": 1,
+        "end_line": 1,
+        "category": "quality",
+        "issue": "unused_import"
+    },
+    {
+        "id": "B006",
+        "file_path": "orders.py",
+        "start_line": 10,
+        "end_line": 10,
+        "category": "bug",
+        "issue": "division_by_zero"
+    }
+]

@@ -1,5 +1,5 @@
 import pytest
-from codeguard.tools.ast_tools import extract_symbols
+
 from codeguard.tools.ast_tools import extract_symbols, find_symbol
 
 

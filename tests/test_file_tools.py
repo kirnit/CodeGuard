@@ -1,6 +1,7 @@
-from codeguard.tools.file_tools import list_files
 import pytest
+
 from codeguard.tools.file_tools import list_files, read_file
+
 
 ## list_files
 def test_list_files_basic(tmp_path):

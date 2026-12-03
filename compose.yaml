@@ -1,0 +1,11 @@
+services:
+  codeguard:
+    build: .
+
+    environment:
+      OLLAMA_BASE_URL: http://host.docker.internal:11434
+      OLLAMA_MODEL: qwen3:4b-instruct
+
+    volumes:
+      - ./sample_project:/app/sample_project:ro
+      - ./reports:/app/reports

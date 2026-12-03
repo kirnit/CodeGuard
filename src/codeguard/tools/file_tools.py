@@ -1,5 +1,6 @@
 from pathlib import Path
 
+
 def list_files(project_path: str) -> list[str]:
     root = Path(project_path).resolve()
 

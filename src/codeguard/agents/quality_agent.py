@@ -1,5 +1,5 @@
-from codeguard.agents.runner import run_agent
 from codeguard.agents.prompts import QUALITY_AGENT_PROMPT
+from codeguard.agents.runner import run_agent
 
 
 def run_quality_agent(

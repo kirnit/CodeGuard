@@ -1,5 +1,5 @@
-from codeguard.tools.file_tools import read_file, list_files
 from codeguard.schemas.findings import Finding
+from codeguard.tools.file_tools import list_files, read_file
 
 
 def validate_evidence(

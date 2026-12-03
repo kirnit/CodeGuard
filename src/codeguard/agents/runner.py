@@ -1,12 +1,14 @@
 import time
-
 from typing import Literal
-from langchain_core.messages import SystemMessage, HumanMessage
+
+from langchain_core.messages import HumanMessage, SystemMessage
 
 from codeguard.agents.base import create_agent
-from codeguard.tools.registry import create_tools
 from codeguard.llm.client import get_llm
+from codeguard.llm.retry import invoke_with_retry
 from codeguard.schemas.findings import AgentResult
+from codeguard.tools.context import build_project_context
+from codeguard.tools.registry import create_tools
 
 
 def run_agent(
@@ -14,11 +16,13 @@ def run_agent(
     agent_name: str,
     system_prompt: str,
     task: str,
-    category: Literal["bug", "quality", "security"],
+    category: Literal["bug", "quality", "security"] | None,
     max_steps: int = 5
 ) -> dict:
 
     start_time = time.perf_counter()
+
+    context = build_project_context(project_path)
 
     tools = create_tools(project_path)
 
@@ -31,7 +35,15 @@ def run_agent(
     state = agent.invoke(
         {
             "messages": [
-                HumanMessage(content=task)
+                HumanMessage(
+                    content=f"""
+                    TASK:
+                    {task}
+
+                    PROJECT CONTEXT:
+                    {context}
+                    """
+                )
             ],
             "steps": 0,
             "limit_reached": False
@@ -43,24 +55,32 @@ def run_agent(
 
     analysis = state["messages"][-1].content
 
+    if category is None:
+        category_instruction = (
+            "Include findings of all supported categories."
+        )
+    else:
+        category_instruction = (
+            f"Include only findings of category: {category}."
+        )
+
     structured_model = get_llm().with_structured_output(
         AgentResult,
         method="json_schema",
         include_raw=True
     )
 
-    response = structured_model.invoke([
-        SystemMessage(
-            content=f"""
+    response = invoke_with_retry(
+        lambda: structured_model.invoke([
+            SystemMessage(content=f"""
             Convert the code analysis into structured findings.
-
-            Include only findings of category: {category}.
+            Include only findings of category: {category_instruction}.
             Preserve exact file paths, line numbers and evidence.
             Do not add new findings.
-            """
-        ),
-        HumanMessage(content=analysis)
-    ])
+            """),
+            HumanMessage(content=analysis)
+        ])
+    )
 
     if response["parsing_error"] is not None:
         raise RuntimeError(
@@ -89,7 +109,7 @@ def run_agent(
     findings = [
         finding.model_dump()
         for finding in result.findings
-        if finding.category == category
+        if category is None or finding.category == category
     ]
 
     return {

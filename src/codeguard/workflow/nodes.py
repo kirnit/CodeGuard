@@ -1,16 +1,13 @@
 import json
 
-from codeguard.workflow.state import WorkflowState
-
 from codeguard.agents.bug_agent import run_bug_agent
+from codeguard.agents.prompts import BUG_AGENT_PROMPT, QUALITY_AGENT_PROMPT
 from codeguard.agents.quality_agent import run_quality_agent
 from codeguard.agents.review_agent import run_review_agent
 from codeguard.agents.runner import run_agent
-
-from codeguard.agents.prompts import (
-    BUG_AGENT_PROMPT,
-    QUALITY_AGENT_PROMPT
-)
+from codeguard.tools.lint_tools import run_ruff
+from codeguard.validation.deduplication import deduplicate_findings
+from codeguard.workflow.state import WorkflowState
 
 
 def bug_node(state: WorkflowState) -> dict:
@@ -62,6 +59,7 @@ def quality_node(state: WorkflowState) -> dict:
         ]
     }
 
+
 def review_node(state: WorkflowState) -> dict:
 
     print("Running Review Agent...", flush=True)
@@ -71,11 +69,35 @@ def review_node(state: WorkflowState) -> dict:
     unverified = list(state["unverified"])
     metrics = list(state["metrics"])
 
-    for entry in state["pending"]:
+    ruff_findings = run_ruff(state["project_path"])
+
+    pending = deduplicate_findings(
+        project_path=state["project_path"],
+        entries=state["pending"],
+        ruff_findings=ruff_findings
+    )
+
+    duplicates_removed = (
+        len(state["pending"]) - len(pending)
+    )
+
+    print(
+        f"Duplicates removed before review: "
+        f"{duplicates_removed}",
+        flush=True
+    )
+
+    metrics.append({
+        "agent": "deduplication",
+        "duplicates_removed": duplicates_removed
+    })
+
+    for entry in pending:
 
         result = run_review_agent(
             project_path=state["project_path"],
-            findings=[entry["finding"]]
+            findings=[entry["finding"]],
+            ruff_findings=ruff_findings
         )
 
         accepted.extend(result["findings"])

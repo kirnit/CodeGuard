@@ -1,15 +1,10 @@
-from langgraph.graph import (
-    StateGraph,
-    MessagesState,
-    START,
-    END
-)
-from langgraph.prebuilt import ToolNode
-
 from langchain_core.messages import SystemMessage
 from langchain_core.tools import BaseTool
+from langgraph.graph import END, START, MessagesState, StateGraph
+from langgraph.prebuilt import ToolNode
 
 from codeguard.llm.client import get_llm
+from codeguard.llm.retry import invoke_with_retry
 
 
 class AgentState(MessagesState):
@@ -38,16 +33,25 @@ def create_agent(
         steps = state["steps"] + 1
 
         if steps >= max_steps:
-            response = model.invoke(
-                messages + [
-                    SystemMessage(
-                        content="Finish the analysis using "
-                                "the information already collected."
+
+            final_messages = messages + [
+                SystemMessage(
+                    content=(
+                        "Finish the analysis using "
+                        "the information already collected."
                     )
-                ]
+                )
+            ]
+
+            response = invoke_with_retry(
+                lambda: model.invoke(final_messages)
             )
+
         else:
-            response = model_with_tools.invoke(messages)
+
+            response = invoke_with_retry(
+                lambda: model_with_tools.invoke(messages)
+            )
 
         return {
             "messages": [response],
