@@ -27,6 +27,7 @@ def run_ruff(project_path: str) -> list[dict]:
 
     process = subprocess.run(
         command,
+        check=False,
         capture_output=True,
         text=True,
         encoding="utf-8",

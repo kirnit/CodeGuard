@@ -8,7 +8,10 @@ def aggregate_metrics(metrics: list[dict]) -> dict:
         "input_tokens": 0,
         "output_tokens": 0,
         "total_tokens": 0,
-        "execution_time": 0.0
+        "execution_time": 0.0,
+        "ruff_confirmed": 0,
+        "lines_corrected": 0,
+        "duplicates_removed": 0
     }
 
     by_agent = {}
@@ -49,7 +52,10 @@ def totals_template() -> dict:
         "input_tokens": 0,
         "output_tokens": 0,
         "total_tokens": 0,
-        "execution_time": 0.0
+        "execution_time": 0.0,
+        "ruff_confirmed": 0,
+        "lines_corrected": 0,
+        "duplicates_removed": 0
     }
 
 

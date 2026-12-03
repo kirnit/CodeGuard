@@ -4,6 +4,7 @@ from typing import Literal
 from langchain_core.messages import HumanMessage, SystemMessage
 
 from codeguard.agents.base import create_agent
+from codeguard.agents.debug import save_agent_debug
 from codeguard.llm.client import get_llm
 from codeguard.llm.retry import invoke_with_retry
 from codeguard.schemas.findings import AgentResult
@@ -111,6 +112,39 @@ def run_agent(
         for finding in result.findings
         if category is None or finding.category == category
     ]
+
+    save_agent_debug(
+        agent_name=agent_name,
+        data={
+            "agent": agent_name,
+            "project_path": project_path,
+            "category": category,
+            "task": task,
+
+            "context": context,
+
+            "messages": [
+                message.model_dump(mode="json")
+                for message in state["messages"]
+            ],
+
+            "raw_analysis": analysis,
+
+            "structured_raw": (
+                response["raw"].model_dump(mode="json")
+            ),
+
+            "structured_findings": [
+                finding.model_dump()
+                for finding in result.findings
+            ],
+
+            "filtered_findings": findings,
+
+            "steps": state["steps"],
+            "limit_reached": state["limit_reached"]
+        }
+    )
 
     return {
         "agent": agent_name,
